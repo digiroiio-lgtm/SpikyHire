@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String     @id @default(cuid())
+  email      String     @unique
+  plan       String     @default("starter")
+  credits    Int        @default(5)
+  screenings Screening[]
+  candidates Candidate[]
+  createdAt  DateTime   @default(now())
+}
+
+model Screening {
+  id            String      @id @default(cuid())
+  userId        String
+  role          String
+  difficulty    String
+  timeLimit     Int
+  taskTitle     String
+  taskBody      String
+  signals       Json
+  failures      Json
+  candidateLink String
+  candidates    Candidate[]
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Candidate {
+  id             String    @id @default(cuid())
+  screeningId    String
+  userId         String?
+  email          String?
+  submission     String?
+  timeTaken      Int?
+  score          Int?
+  metrics        Json?
+  strengths      Json?
+  weaknesses     Json?
+  recommendation String?
+  submittedAt    DateTime?
+  screening      Screening @relation(fields: [screeningId], references: [id], onDelete: Cascade)
+  user           User?     @relation(fields: [userId], references: [id])
+}
