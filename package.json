@@ -12,6 +12,8 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.1.0",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-slot": "^1.2.4",
@@ -31,6 +33,7 @@
     "next-themes": "^0.4.6",
     "openai": "^6.10.0",
     "pdfkit": "^0.17.2",
+    "pg": "^8.20.0",
     "prisma": "^7.1.0",
     "react": "19.2.1",
     "react-dom": "19.2.1",
@@ -43,6 +46,7 @@
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pdfkit": "^0.17.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.18",

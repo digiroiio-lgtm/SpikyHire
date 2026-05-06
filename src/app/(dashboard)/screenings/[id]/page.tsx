@@ -9,9 +9,10 @@ import { CopyLinkButton } from "@/components/copy-link-button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { format } from "date-fns";
 
-export default async function ScreeningDetailPage({ params }: { params: { id: string } }) {
+export default async function ScreeningDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const { user } = await requireUser();
-  const screening = await getScreeningById(params.id, user.id);
+  const screening = await getScreeningById(id, user.id);
   if (!screening) {
     notFound();
   }
@@ -83,7 +84,7 @@ export default async function ScreeningDetailPage({ params }: { params: { id: st
           )}
           {screening.candidates
             .slice()
-            .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
+            .sort((a: { score: number | null }, b: { score: number | null }) => (b.score ?? 0) - (a.score ?? 0))
             .map((candidate) => (
               <div
                 key={candidate.id}

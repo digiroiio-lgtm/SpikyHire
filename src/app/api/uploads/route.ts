@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 export async function POST(request: Request) {
   const formData = await request.formData();
@@ -9,6 +9,7 @@ export async function POST(request: Request) {
     return new Response("Invalid upload", { status: 400 });
   }
 
+  const supabaseAdmin = getSupabaseAdmin();
   const bytes = Buffer.from(await file.arrayBuffer());
   const path = `${candidateId}/${Date.now()}-${file.name}`;
   const { data, error } = await supabaseAdmin.storage

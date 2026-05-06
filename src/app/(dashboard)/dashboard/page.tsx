@@ -85,7 +85,7 @@ export default async function DashboardPage() {
             </div>
           ) : (
             <div className="space-y-3">
-              {dashboard.screenings.map((screening) => (
+              {dashboard.screenings.map((screening: (typeof dashboard.screenings)[number]) => (
                 <Link
                   key={screening.id}
                   href={`/screenings/${screening.id}`}

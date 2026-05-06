@@ -40,7 +40,7 @@ const config: Config = {
         xl: "1.25rem",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui"],
+        sans: ["Inter Variable", "ui-sans-serif", "system-ui"],
       },
       boxShadow: {
         soft: "0 25px 60px -30px rgba(15,23,42,0.35)",

@@ -13,7 +13,6 @@ async function submitContact(formData: FormData) {
   await wait(400);
   console.info("contact_message", payload);
   revalidatePath("/contact");
-  return { success: true };
 }
 
 export default function ContactPage() {

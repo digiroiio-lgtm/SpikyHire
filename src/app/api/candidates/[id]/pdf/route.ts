@@ -1,9 +1,10 @@
 import PDFDocument from "pdfkit";
 import { prisma } from "@/lib/prisma";
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const candidate = await prisma.candidate.findUnique({
-    where: { id: params.id },
+    where: { id },
     include: { screening: true },
   });
 
@@ -46,7 +47,7 @@ export async function GET(request: Request, { params }: { params: { id: string }
     doc.end();
   });
 
-  return new Response(pdfBuffer, {
+  return new Response(pdfBuffer as unknown as BodyInit, {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename=candidate-${candidate.id}.pdf`,

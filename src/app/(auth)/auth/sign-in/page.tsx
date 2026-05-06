@@ -9,7 +9,7 @@ async function requestMagicLink(formData: FormData) {
   if (!email) {
     redirect("/auth/sign-in?error=missing-email");
   }
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const redirectTo = `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`;
   const { error } = await supabase.auth.signInWithOtp({
     email,
@@ -29,7 +29,7 @@ async function signInWithOAuth(formData: FormData) {
   if (!provider) {
     redirect("/auth/sign-in?error=missing-provider");
   }
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const redirectTo = `${process.env.NEXT_PUBLIC_APP_URL}/auth/callback`;
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
@@ -41,9 +41,8 @@ async function signInWithOAuth(formData: FormData) {
   redirect(data.url);
 }
 
-export default function SignInPage({ searchParams }: { searchParams: Record<string, string | string[]> }) {
-  const sent = searchParams?.sent;
-  const error = searchParams?.error;
+export default async function SignInPage({ searchParams }: { searchParams: Promise<Record<string, string | string[]>> }) {
+  const { sent, error } = await searchParams;
 
   return (
     <div className="space-y-6">

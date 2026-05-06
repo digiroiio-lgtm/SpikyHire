@@ -1,3 +1,5 @@
+"use server";
+
 import { prisma } from "@/lib/prisma";
 import { candidateSubmissionSchema } from "@/lib/validators/screening";
 import { scoreCandidateResponse } from "@/lib/openai";
@@ -11,7 +13,6 @@ export async function createCandidateSession({
   screeningId: string;
   email?: string;
 }) {
-  "use server";
   const screening = await prisma.screening.findUnique({ where: { id: screeningId } });
   if (!screening) {
     throw new Error("Screening not found");
@@ -42,7 +43,6 @@ export async function submitCandidateAction(input: {
   submission: string;
   timeTaken: number;
 }) {
-  "use server";
   const payload = candidateSubmissionSchema.parse(input);
   const candidate = await prisma.candidate.findUnique({
     where: { id: payload.candidateId },

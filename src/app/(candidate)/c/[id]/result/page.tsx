@@ -6,8 +6,9 @@ import { ScoreBadge } from "@/components/score-badge";
 import { RadarChart } from "@/components/radar-chart";
 import { Button } from "@/components/ui/button";
 
-export default async function CandidateResultPage({ params }: { params: { id: string } }) {
-  const candidate = await getCandidateById(params.id);
+export default async function CandidateResultPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const candidate = await getCandidateById(id);
   if (!candidate) {
     notFound();
   }
